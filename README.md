@@ -1,55 +1,39 @@
 # Code Explorer — Python AST Analyzer
 
-This project analyzes Python code using the built-in Abstract Syntax Tree (AST) module.  
-It extracts:
-- All functions
-- All classes
-- All imports
-- A call graph showing which function calls which
-
-Outputs:
-- `entities.json`
-- `call_graph.mmd` (Mermaid diagram)
+This project reads a Python file and finds all the important parts of the code, such as functions, classes, and imports. It also creates a call graph to show which functions call which other functions. It uses Python’s built-in AST (Abstract Syntax Tree) module to analyze code safely without running it.
 
 ---
 
-# How It Works
+## Features
 
-### 1. Parse Python files
-AST converts code into a tree of nodes like FunctionDef, ClassDef, Call, Import.
-
-### 2. Extract entities
-I walk the AST and collect:
-- `FunctionDef` → functions
-- `ClassDef` → classes
-- `Import` / `ImportFrom` → imports
-
-### 3. Build Call Graph
-A custom visitor tracks which function we are inside and records all calls.
-
-### 4. Export results
-- JSON for structured data
-- Mermaid graph for visualization
+- Extracts all functions in a file  
+- Extracts all classes in a file  
+- Extracts all imports in a file  
+- Generates a call graph of function calls  
+- Outputs:
+  - `entities.json` → list of functions, classes, and imports  
+  - `call_graph.mmd` → Mermaid diagram for visualization  
 
 ---
 
-# Learning Journey (Important for presentation)
+## How It Works
 
-### Day 1 — Understanding AST
-Learned how `ast.parse()` converts code to a tree and how to walk nodes.
+1. **Parse Python files**  
+   Converts code into a tree using `ast.parse()`.  
 
-### Day 2 — Extracting functions, classes, imports
-Built extraction logic; learned about `ast.Import` vs `ast.ImportFrom`.
+2. **Extract entities**  
+   Walks the tree to find functions (`FunctionDef`), classes (`ClassDef`), and imports (`Import` / `ImportFrom`).  
 
-### Day 3 — Call Graph
-Created a visitor to track function → function calls.
+3. **Build Call Graph**  
+   Tracks which function calls which other functions.  
 
-### Day 4 — Output Formats
-Learned Mermaid diagram syntax and JSON export.
-
+4. **Export Results**  
+   Saves the data as JSON and Mermaid diagram files.  
 ---
 
-# Run the tool
+## How to Run
 
 ```bash
-python analyzer.py path/to/python/project
+python analyzer.py path/to/your/python/project
+
+
